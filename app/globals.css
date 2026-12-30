@@ -1,57 +1,40 @@
-@import "tailwindcss";
-
-@theme {
-  --color-background: 0 0% 100%;
-  --color-foreground: 240 10% 3.9%;
-  --color-card: 0 0% 100%;
-  --color-card-foreground: 240 10% 3.9%;
-  --color-popover: 0 0% 100%;
-  --color-popover-foreground: 240 10% 3.9%;
-  --color-primary: 221.2 83.2% 53.3%;
-  --color-primary-foreground: 210 40% 98%;
-  --color-secondary: 210 40% 96%;
-  --color-secondary-foreground: 222.2 84% 4.9%;
-  --color-muted: 210 40% 96%;
-  --color-muted-foreground: 215.4 16.3% 46.9%;
-  --color-accent: 210 40% 96%;
-  --color-accent-foreground: 222.2 84% 4.9%;
-  --color-destructive: 0 84.2% 60.2%;
-  --color-destructive-foreground: 210 40% 98%;
-  --color-border: 214.3 31.8% 91.4%;
-  --color-input: 214.3 31.8% 91.4%;
-  --color-ring: 221.2 83.2% 53.3%;
-  --radius: 0.5rem;
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f5f2e9; color: #292720; font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.65; }
+a { color: #365b50; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { color: #1e3f36; }
+a:focus-visible { outline: 2px solid #365b50; outline-offset: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+.site { max-width: 940px; margin: 0 auto; padding: 72px 32px 36px; }
+.intro { max-width: 680px; margin: 0 auto; text-align: center; }
+.eyebrow, .project-number { margin: 0; color: #777164; font-family: Arial, sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+h1, h2, h3 { color: #292720; font-weight: 400; line-height: 1.15; }
+h1 { margin: 12px 0 20px; font-size: clamp(2.7rem, 6vw, 4.2rem); letter-spacing: -0.03em; }
+.bio { max-width: 590px; margin: 0 auto; font-size: 1.14rem; }
+nav { display: flex; justify-content: center; gap: 28px; margin-top: 23px; font-size: 0.92rem; }
+.cover { max-width: 690px; margin: 48px auto 86px; }
+.cover img { width: 100%; }
+figcaption { margin-top: 10px; color: #777164; font-family: Arial, sans-serif; font-size: 0.72rem; text-align: center; }
+#projects { scroll-margin-top: 28px; border-top: 1px solid #c9c3b5; }
+.section-heading { padding: 38px 0 14px; }
+h2 { margin: 8px 0 0; font-size: 2.5rem; letter-spacing: -0.02em; }
+.project { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: start; gap: 42px; padding: 38px 0; border-bottom: 1px solid #d5cfc2; }
+.project-image { background: #e9e5da; }
+.project-image img { width: 100%; }
+.project-copy h3 { margin: 9px 0 14px; font-size: 1.85rem; letter-spacing: -0.02em; }
+.project-copy p:not(.project-number) { margin: 0 0 14px; }
+.project-copy p:last-child { margin-bottom: 0; }
+.note { color: #6e695e; font-style: italic; }
+.project-text .project-copy { grid-column: 2; }
+footer { display: flex; justify-content: space-between; gap: 24px; padding-top: 32px; color: #777164; font-size: 0.88rem; }
+footer p { margin: 0; }
+@media (max-width: 650px) {
+  .site { padding: 48px 22px 30px; }
+  .cover { margin: 38px auto 60px; }
+  .project { grid-template-columns: 1fr; gap: 24px; padding: 30px 0; }
+  .project-text .project-copy { grid-column: auto; }
+  h2 { font-size: 2.15rem; }
 }
-
-@media (prefers-color-scheme: dark) {
-  @theme {
-    --color-background: 240 10% 3.9%;
-    --color-foreground: 0 0% 98%;
-    --color-card: 240 10% 3.9%;
-    --color-card-foreground: 0 0% 98%;
-    --color-popover: 240 10% 3.9%;
-    --color-popover-foreground: 0 0% 98%;
-    --color-primary: 217.2 91.2% 59.8%;
-    --color-primary-foreground: 222.2 47.4% 11.2%;
-    --color-secondary: 217.2 32.6% 17.5%;
-    --color-secondary-foreground: 210 40% 98%;
-    --color-muted: 217.2 32.6% 17.5%;
-    --color-muted-foreground: 215 20.2% 65.1%;
-    --color-accent: 217.2 32.6% 17.5%;
-    --color-accent-foreground: 210 40% 98%;
-    --color-destructive: 0 62.8% 30.6%;
-    --color-destructive-foreground: 210 40% 98%;
-    --color-border: 217.2 32.6% 17.5%;
-    --color-input: 217.2 32.6% 17.5%;
-    --color-ring: 224.3 76.3% 94.1%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground antialiased;
-  }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.project-text .project-copy { grid-column: 1 / -1; max-width: 36rem; }
